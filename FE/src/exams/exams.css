@@ -1,0 +1,286 @@
+.ex-module {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.ex-module :is(.panel, .row, .stack, .field, .grid2, select, input, textarea, fieldset) {
+  min-width: 0;
+  max-width: 100%;
+}
+.ex-module :is(select, input, textarea) {
+  font: inherit;
+}
+.ex-module select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.ex-module input[type='number'] {
+  width: 7rem;
+}
+.ex-module :is(input[type='checkbox'], input[type='radio']) {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--primary);
+}
+.ex-module textarea {
+  resize: vertical;
+  line-height: 1.75;
+  width: 100%;
+}
+.ex-module button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ex-module :is(.ex-passage, .ex-prompt, .ex-response, .ex-solution, .ex-choice) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ex-module :is(.ex-prompt, .ex-passage, .ex-choice, .ex-name, .ex-response) {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.ex-module .ex-prompt {
+  font-weight: 500;
+  font-size: 18px;
+}
+.ex-module .ex-name {
+  font-weight: 600;
+  margin-top: 3px;
+}
+.ex-module .ex-grow {
+  flex: 1 1 185px;
+  min-width: 0;
+}
+.ex-module .ex-link,
+.ex-module .ex-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  text-align: left;
+  font-weight: 500;
+  min-height: 32px;
+  cursor: pointer;
+}
+.ex-module .ex-link:hover {
+  text-decoration: underline;
+}
+.ex-module .ex-title {
+  color: var(--ink);
+  font-weight: 600;
+  justify-content: flex-start;
+  font-size: 16px;
+}
+.ex-module .ex-symbol {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--light);
+  color: var(--primary);
+  border-radius: 12px;
+}
+.ex-module .ex-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.ex-module .ex-fields > label {
+  min-width: 0;
+}
+.ex-module .ex-file {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.ex-module .ex-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.ex-module .ex-file:focus-within {
+  outline: 2px solid var(--primary);
+}
+.ex-module .ex-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ex-module .ex-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ex-module .ex-option > input:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.ex-module .ex-image {
+  max-height: 320px;
+  max-width: 100%;
+  object-fit: contain;
+  align-self: flex-start;
+  border-radius: 10px;
+}
+.ex-module audio {
+  width: 100%;
+  max-width: 440px;
+}
+.ex-module .ex-choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.ex-module .ex-choice:hover {
+  border-color: var(--primary);
+}
+.ex-module .ex-choice.chosen {
+  background: var(--light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.ex-module .ex-passage,
+.ex-module .ex-response,
+.ex-module .ex-solution {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.ex-module .ex-solution {
+  background: #eaf6ef;
+  color: #1c6554;
+}
+.ex-module .ex-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ex-module .ex-details > summary svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+.ex-module .ex-details[open] > * + * {
+  margin-top: 12px;
+}
+.ex-module .ex-details progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--primary);
+}
+.ex-module .ex-attempt,
+.ex-module .ex-draft {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.ex-module .ex-period {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+.ex-module .ex-period span + span {
+  margin-left: auto;
+}
+.ex-module .ex-accent,
+.ex-module .ex-timer strong,
+.ex-module .ex-warning {
+  color: var(--primary);
+}
+.ex-module .ex-timer {
+  position: sticky;
+  top: 82px;
+  z-index: 3;
+  box-shadow: 0 5px 20px #48231912;
+}
+.ex-module .ex-timer strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  gap: 7px;
+}
+.ex-module .ex-sync {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.ex-module .ex-numbers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ex-module .ex-numbers button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--light);
+  color: var(--primary);
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.ex-module .ex-item {
+  scroll-margin-top: 240px;
+}
+.ex-module .ex-actions {
+  justify-content: flex-end;
+}
+@media (max-width: 620px) {
+  .ex-module .ex-timer {
+    top: 70px;
+    padding: 12px;
+  }
+  .ex-module .ex-timer > .row {
+    gap: 6px;
+  }
+  .ex-module .ex-timer strong {
+    font-size: 18px;
+  }
+  .ex-module .ex-period span + span {
+    margin-left: 0;
+  }
+  .ex-module .ex-period span:first-of-type {
+    flex: 1 1 calc(100% - 32px);
+  }
+  .ex-module .ex-action,
+  .ex-module .ex-actions {
+    justify-content: flex-start;
+  }
+  .ex-module .ex-question {
+    gap: 12px;
+  }
+  .ex-module :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .ex-module .ex-title {
+    flex-basis: 100%;
+  }
+  .ex-module .ex-choice {
+    padding: 10px;
+  }
+  .ex-module .ex-sync {
+    font-size: 12px;
+  }
+  .ex-module .ex-symbol {
+    display: none;
+  }
+}

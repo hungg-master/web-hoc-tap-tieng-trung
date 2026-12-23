@@ -1,0 +1,64 @@
+model WorkMaterial {
+  id        String   @id @default(cuid())
+  title     String
+  note      String   @default("")
+  lesson    String   @default("")
+  folder    String   @default("")
+  courseIds String[]
+  fileIds   String[]
+  link      String   @default("")
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([courseIds], type: Gin)
+  @@index([fileIds], type: Gin)
+}
+
+model WorkAssignment {
+  id           String   @id @default(cuid())
+  courseId     String
+  userIds      String[]
+  title        String
+  instructions String   @default("")
+  kind         String
+  category     String   @default("Bài tập")
+  dueAt        DateTime
+  allowLate    Boolean  @default(false)
+  fileIds      String[]
+  createdAt    DateTime @default(now())
+
+  @@index([courseId, createdAt])
+  @@index([fileIds], type: Gin)
+}
+
+model WorkSubmission {
+  id           String    @id @default(cuid())
+  assignmentId String
+  userId       String
+  attempt      Int
+  answer       String    @default("")
+  fileIds      String[]
+  submittedAt  DateTime  @default(now())
+  late         Boolean
+  score        Float?
+  comment      String    @default("")
+  published    Boolean   @default(false)
+  redoDueAt    DateTime?
+  redoNote     String    @default("")
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([assignmentId, userId, attempt])
+  @@index([fileIds], type: Gin)
+}
+
+model WorkScoreChange {
+  id           String   @id @default(cuid())
+  submissionId String
+  oldScore     Float
+  newScore     Float
+  reason       String
+  createdAt    DateTime @default(now())
+
+  @@index([submissionId])
+}

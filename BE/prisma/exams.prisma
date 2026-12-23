@@ -1,0 +1,80 @@
+model BankQuestion {
+  id        String   @id @default(cuid())
+  content   Json
+  updatedAt DateTime @updatedAt
+}
+
+model ExamDraft {
+  id        String   @id @default(cuid())
+  title     String
+  questions Json
+  updatedAt DateTime @updatedAt
+}
+
+model ExamVersion {
+  id          String           @id
+  questions   Json
+  fileIds     String[]
+  createdAt   DateTime         @default(now())
+  assignments ExamAssignment[]
+}
+
+model ExamAssignment {
+  id          String        @id @default(cuid())
+  draftId     String
+  versionId   String
+  version     ExamVersion   @relation(fields: [versionId], references: [id])
+  courseId    String
+  title       String
+  category    String
+  opensAt     DateTime
+  closesAt    DateTime
+  revealAt    DateTime?
+  duration    Int
+  limit       Int
+  policy      String
+  createdAt   DateTime      @default(now())
+  finalizedAt DateTime?
+  attempts    ExamAttempt[]
+
+  @@index([versionId, closesAt])
+  @@index([courseId])
+  @@index([finalizedAt, closesAt])
+}
+
+model ExamAttempt {
+  id           String         @id @default(cuid())
+  assignmentId String
+  assignment   ExamAssignment @relation(fields: [assignmentId], references: [id])
+  courseId     String
+  userId       String
+  number       Int
+  startedAt    DateTime       @default(now())
+  deadline     DateTime
+  state        String         @default("active")
+  answers      Json           @default("[]")
+  revision     Int            @default(0)
+  savedAt      DateTime?
+  submittedAt  DateTime?
+  marks        Json           @default("[]")
+  score        Float?
+  comment      String         @default("")
+  changes      ExamMarkChange[]
+
+  @@unique([assignmentId, userId, number])
+  @@index([state, deadline])
+  @@index([userId, courseId])
+}
+
+model ExamMarkChange {
+  id        String      @id @default(cuid())
+  attemptId String
+  attempt   ExamAttempt @relation(fields: [attemptId], references: [id])
+  teacherId String
+  before    Json
+  after     Json
+  reason    String
+  createdAt DateTime    @default(now())
+
+  @@index([attemptId])
+}

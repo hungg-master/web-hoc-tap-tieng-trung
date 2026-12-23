@@ -1,0 +1,116 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model User {
+ id String @id @default(cuid())
+ name String
+ username String @unique
+ role String @default("student")
+ email String? @unique
+ verified Boolean @default(false)
+ locked Boolean @default(false)
+ hash String?
+ codeHash String? @unique
+ codeUntil DateTime?
+ codeType String?
+ createdAt DateTime @default(now())
+ members Member[]
+ sessions Session[]
+}
+model Session {
+ token String @id
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ until DateTime
+ @@index([userId])
+}
+model Setting {
+ key String @id
+ value Json
+}
+model Course {
+ id String @id @default(cuid())
+ name String
+ description String @default("")
+ level String @default("")
+ place String @default("")
+ mode String @default("offline")
+ startAt DateTime?
+ endAt DateTime?
+ code String @unique
+ approval Boolean @default(true)
+ archived Boolean @default(false)
+ createdAt DateTime @default(now())
+ members Member[]
+ lessons Lesson[]
+}
+model Member {
+ id String @id @default(cuid())
+ courseId String
+ userId String
+ status String
+ createdAt DateTime @default(now())
+ user User @relation(fields:[userId],references:[id])
+ course Course @relation(fields:[courseId],references:[id])
+ @@unique([courseId,userId])
+ @@index([userId,status])
+}
+model Lesson {
+ id String @id @default(cuid())
+ courseId String
+ title String
+ place String @default("")
+ startAt DateTime
+ endAt DateTime
+ seriesId String?
+ cancelled Boolean @default(false)
+ course Course @relation(fields:[courseId],references:[id])
+ @@index([courseId,startAt])
+}
+model Attendance {
+ id String @id @default(cuid())
+ lessonId String
+ userId String
+ status String
+ note String @default("")
+ @@unique([lessonId,userId])
+}
+model Upload {
+ id String @id @default(cuid())
+ name String
+ mime String
+ size Int
+ ownerId String
+ createdAt DateTime @default(now())
+}
+model Grade {
+ id String @id @default(cuid())
+ userId String
+ courseId String
+ source String
+ sourceId String
+ title String
+ category String
+ status String
+ score Float?
+ comment String @default("")
+ dueAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([source,sourceId,userId])
+ @@index([courseId,userId])
+}
+model Notice {
+ id String @id @default(cuid())
+ userId String
+ text String
+ page String
+ courseId String?
+ seen Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@index([userId,createdAt])
+}

@@ -1,0 +1,33 @@
+{
+  "name": "chunkai-web",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "next": "^16.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.577.0",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4",
+    "@fontsource/be-vietnam-pro": "^5",
+    "@fontsource/lora": "^5"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24",
+    "tsx": "^4.21.0",
+    "prettier": "^3.7.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
